@@ -36,7 +36,7 @@ label{display:block;font-size:.85rem;color:var(--sub);margin-top:.4rem}
 </head>
 <body>
 <main>
-<h1>エンタメモ</h1>
+<h1>ハマメモ</h1>
 <p class="meta">まずはメモ程度にタイトルだけ入力して、あとで細かく編集や修正が可能です。</p>
 <details id="account"><summary id="acsum">ログイン・新規登録</summary>
  <form id="auth">
@@ -139,7 +139,7 @@ const sorters={my:(a,b)=>pos(b)-pos(a),date:(a,b)=>b.date.localeCompare(a.date)|
 function titleEl(d){const e=el('span','',d.title);if(d.color)e.className='c-'+d.color;e.style.fontWeight=d.bold===false?'400':'700';e.style.textDecoration=[d.under?'underline':'',d.strike?'line-through':''].join(' ').trim();const w=el('div','t');if(d.mark){const m=el('span','',d.mark);d.place==='after'?w.append(e,' ',m):w.append(m,' ',e)}else w.append(e);return w}
 const icons={'ゲーム':'🎮','映画':'🎬','ドラマ':'📺','アニメ':'✨','漫画':'📚','舞台':'🎭','その他':'📝'};
 function listText(){if(!shown.length)return'';const g=$('fg').value;
- return [`${view==='hot'?'🔥今夢中の':'私の'}${g||'エンタメ'}リスト`,'',...shown.map(d=>[`${icons[d.genre]||'📝'} ${d.title}`,stars(d.star),d.score!==''?d.score+'点':''].filter(Boolean).join(' ')),'','#エンタメモ'].join('\n')}
+ return [`${view==='hot'?'🔥今夢中の':'私の'}${g||'エンタメ'}リスト`,'',...shown.map(d=>[`${icons[d.genre]||'📝'} ${d.title}`,stars(d.star),d.score!==''?d.score+'点':''].filter(Boolean).join(' ')),'','#ハマメモ'].join('\n')}
 function render(){
  const q=$('q').value.toLowerCase(),g=$('fg').value,month=today().slice(0,7);
  $('count').textContent=`全${data.length}件、今月${data.filter(d=>d.date.startsWith(month)).length}件`;
@@ -178,7 +178,7 @@ function sumText(){const p=$('period').value,now=new Date();now.setDate(now.getD
  const sc=a.filter(d=>d.score!==''),avg=sc.length?'平均点：'+Math.round(sc.reduce((s,d)=>s+ +d.score,0)/sc.length)+'点':'';
  const best=a.filter(d=>d.star||d.score!=='').sort((x,y)=>y.star-x.star||(+y.score||0)-(+x.score||0)).slice(0,3).map((d,i)=>`${i+1}位 ${d.title}`);
  const hot=data.filter(d=>d.hot).map(d=>'🔥 '+d.title);
- return [`${name}のエンタメまとめ（${a.length}件）`,...count,avg,best.length?'\nお気に入り\n'+best.join('\n'):'',hot.length?'\n今夢中\n'+hot.join('\n'):'','\n#エンタメモ'].filter(Boolean).join('\n')}
+ return [`${name}のエンタメまとめ（${a.length}件）`,...count,avg,best.length?'\nお気に入り\n'+best.join('\n'):'',hot.length?'\n今夢中\n'+hot.join('\n'):'','\n#ハマメモ'].filter(Boolean).join('\n')}
 const fillSum=()=>{$('sumout').value=sumText()};
 $('period').onchange=fillSum;$('sum').ontoggle=()=>{if($('sum').open)fillSum()};
 $('sumcopy').onclick=()=>{const o=$('sumout');o.select();(navigator.clipboard?navigator.clipboard.writeText(o.value):Promise.reject()).then(()=>$('summsg').textContent='コピーしました。',()=>$('summsg').textContent='文章を長押ししてコピーしてください。')};
